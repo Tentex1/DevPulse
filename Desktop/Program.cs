@@ -1,6 +1,4 @@
-﻿using System.Drawing;
-using Photino.NET;
-using Photino.NET.Server;
+﻿using Photino.NET;
 
 namespace DevPulse.Desktop;
 
@@ -20,22 +18,21 @@ class Program
         startUrl = baseUrl;
 #endif
 
-        var window = new PhotinoWindow()
-            .SetTitle("DevPulse")
-            .SetUseOsDefaultSize(false)
-            .SetSize(new Size(1280, 800))
+        var application = new PhotinoApplication();
+
+        var window = new PhotinoWindow();
+
+        window.SetTitle("DevPulse")
+            .SetSize(900,600)
             .Center()
-            .RegisterWebMessageReceivedHandler((sender, message) =>
-            {
-                var win = (PhotinoWindow)sender!;
-                // React'tan gelen mesajları burada C# ile yakalıyoruz:
-                if (message == "ping")
-                {
-                    win.SendWebMessage("pong from C#!");
-                }
-            })
             .Load(startUrl);
 
-        window.WaitForClose();
+        application
+            .SetName("DevPulse")
+            .SetShutdownMode(PhotinoShutdownMode.OnMainWindowClose)
+            .SetNotificationsEnabled(true);
+
+
+        application.Run(window);
     }
 }

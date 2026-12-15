@@ -8,14 +8,15 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Photino.NET" Version="4.0.16" />
-    <PackageReference Include="Photino.NET.Server" Version="4.0.12" />
-  </ItemGroup>
-
-  <ItemGroup>
     <None Update="wwwroot\**">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="PhotinoX" Version="5.6.0" />
+    <PackageReference Include="PhotinoX.App" Version="5.6.0" />
+    <PackageReference Include="PhotinoX.Server" Version="5.5.0" />
   </ItemGroup>
 
 </Project>
